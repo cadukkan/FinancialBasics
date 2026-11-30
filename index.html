@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Declara que o documento é HTML5 -->
+<html lang="pt-BR">
+<head>
+  <!-- Codificação de caracteres: permite acentos e ç sem problemas -->
+  <meta charset="UTF-8">
+  <!-- Faz a página se ajustar bem em telas de celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece na aba do navegador -->
+  <title>Controle Financeiro</title>
+</head>
+<body>
+
+  <!-- TELA 1: HUB (visível ao abrir a página) -->
+  <!-- O id é o "nome" que o JS usa para encontrar este elemento -->
+  <section id="hub">
+    <h1>Controle Financeiro</h1>
+    <button id="btn-criarpersonalizada">Criar planilha personalizada</button>
+    <button id="btn-criarbase">Criar planilha base</button>
+    <button id="btn-editar">Editar planilha salva</button>
+  </section>
+
+  <!-- TELA 2: CRIAR (começa escondida por causa do atributo "hidden") -->
+  <section id="tela-criar-base" hidden>
+    <h2>Tela de criação</h2>
+    <button id="btn-voltar-criar-base">Voltar</button>
+  </section>
+    <!-- TELA 3: CRIAR () -->
+  <section id="tela-criar-personalizada" hidden>
+    <h2>Planilha personalizada</h2>
+    <button id="btn-add-saida">Adicionar saída</button>
+     <button id="btn-add-entrada">Adicionar entrada</button>
+    <button id="btn-voltar-criar-personalizada">Voltar</button>
+
+    <table cellpadding="10">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Valor</th>
+            <th>Início</th>
+            <th>Fim</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody id="tabela-saidas">
+    </tbody>
+</table>
+
+<dialog id="modal-saida">
+    <form id="form-saida" method="dialog">
+        <h3>Adicione uma saída</h3>
+
+        <label for="nome-saida">Nome</label>
+        <input type="text" id="nome-saida" name="nome-saida" required>
+
+        <label for="valor-saida">Valor</label>
+        <input type="number" id="valor-saida" step="0.01" name="valor-saida" required>
+
+        <label for="inicio-saida">Data de inicio</label>
+        <input type="date" id="inicio-saida" name="inicio-saida" required>
+        
+        <label for="fim-saida">Data de fim</label>
+        <input type="date" id="fim-saida" name="fim-saida" required>
+
+        <button type="submit">Salvar</button>
+        <button type="button" id="btnCancelarSaida">Cancelar</button>
+
+    </form>
+</dialog>
+
+<dialog id="modal-entrada">
+    <form id="form-entrada" method="dialog">
+        <h3>Adicione uma entrada</h3>
+
+        <label for="nome-entrada">Nome</label>
+        <input type="text" id="nome-entrada" name="nome" required>
+
+        <label for="valor-entrada">Valor</label>
+        <input type="number" id="valor-entrada" step="0.01" name="valor" required>
+
+        <label for="inicio-entrada">Data de inicio</label>
+        <input type="date" id="inicio-entrada" name="inicio" required>
+        
+        <label for="fim-entrada">Data de fim</label>
+        <input type="date" id="fim-entrada" name="fim" required>
+
+        <button type="submit">Salvar</button>
+        <button type="button" id="btnCancelarEntrada">Cancelar</button>
+
+    </form>
+</dialog>
+
+  </section>
+
+  <!-- TELA 4: EDITAR (também começa escondida) -->
+  <section id="tela-editar" hidden>
+    <h2>Tela de edição</h2>
+    <button id="btn-voltar-editar">Voltar</button>
+  </section>
+
+  <!-- Carrega o arquivo JS. Fica no final do body para que os elementos
+       acima já existam quando o JS rodar -->
+  <script src="app.js"></script>
+</body>
+</html>
