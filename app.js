@@ -12,23 +12,8 @@ const btnCriarBase = document.getElementById("btn-criarbase");
 const btnCriarPersonalizada = document.getElementById("btn-criarpersonalizada");
 const btnEditar = document.getElementById("btn-editar");
 
-//Botões editar planilha salva
-const btnVoltarEditar = document.getElementById("btn-voltar-editar");
 
 //Botões planilha base
-const btnVoltarCriarBase = document.getElementById("btn-voltar-criar-base");
-
-// ===== 2. FUNÇÃO AUXILIAR PARA TROCAR DE TELA =====
-// Recebe a tela que deve aparecer e esconde todas as outras.
-// "hidden = true" esconde o elemento; "hidden = false" mostra.
-function mostrarTela(telaDestino) {
-  hub.hidden = true;
-  telaCriarBase.hidden = true;
-  telaEditar.hidden = true;
-
-  telaDestino.hidden = false;
-}
-
 
 // ===== 3. EVENTOS DE CLIQUE =====
 // addEventListener("click", função) registra o que acontece no clique
@@ -37,30 +22,13 @@ function mostrarTela(telaDestino) {
 
 //HUB
 btnCriarBase.addEventListener("click", () => {
-  mostrarTela(telaCriarBase);
+  location.href = "criarPlanilha/planilhaBase.html"
 });
 
 btnCriarPersonalizada.addEventListener("click", () => {
-  location.href = "criarPlanilha/planilhaPersonalizada.html";
+  location.href = "criarPlanilha/planilhaPersonalizada.html"
 });
 
 btnEditar.addEventListener("click", () => {
-  mostrarTela(telaEditar);
+  location.href = "editarPlanilha/editorDePlanilha.html"
 });
-
-//CRIAR BASE
-btnVoltarCriarBase.addEventListener("click", () => {
-  mostrarTela(hub);
-});
-
-//EDITAR PLANILHA SALVA
-btnVoltarEditar.addEventListener("click", () => {
-  mostrarTela(hub);
-});
-
-//SALVAR DADOS PREENCHIDOS
-
-
-
-
-

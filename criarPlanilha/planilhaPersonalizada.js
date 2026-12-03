@@ -1,13 +1,15 @@
+window.addEventListener("DOMContentLoaded", renderizarTabela);
+
 //Botões pagina
 const btnAddSaida = document.getElementById("btn-add-saida");
 const btnAddEntrada = document.getElementById("btn-add-entrada");
 const btnVoltarHubPersonalizada = document.getElementById("btn-voltar-hub-personalizada");
+const btnBaixarPlanilha = document.getElementById("btn-baixar-planilha");
 //Botões formulario
 const btnCancelarSaida = document.getElementById("btn-cancelar-saida");
 const btnCancelarEntrada = document.getElementById("btn-cancelar-entrada");
 //Botões tabela
-const btnDuplicarSaida = document.getElementById("btn-duplicar-saida");
-const btnExcluirSaida = document.getElementById("btn-excluir-saida");
+const btnBaixarJson = document.getElementById("btn-baixar-json");
 
 //Interface
 const modalSaida = document.getElementById("modal-saida");
@@ -18,6 +20,10 @@ const formEntrada = document.getElementById("form-entrada");
 //Função pagina planilha personalizada
 btnVoltarHubPersonalizada.addEventListener("click", () => {
     location.href = "../index.html"
+});
+
+btnBaixarPlanilha.addEventListener("click", () => {
+    location.href = "../criarPlanilha/download.html"
 });
  
 //função formularios add entrada e saida
@@ -39,9 +45,25 @@ btnCancelarSaida.addEventListener("click", () => {
     modalSaida.close();//fecha o formulario
 })
 
-//criar objeto com os dadois inseridos
+//Salvar JSON
+btnBaixarJson.addEventListener("click", () => {
+    const jsonSalvo = sessionStorage.getItem("lancamentos");
 
-const lancamentos = [];
+    if (!jsonSalvo || jsonSalvo === "[]") {
+        alert("Não há lançamentos para baixar.");
+        return;
+    }
+
+    const blob = new Blob([jsonSalvo], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "planilha-lancamentos.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+});
 
 // ENTRADA
 formEntrada.addEventListener('submit', (event) => {
@@ -70,6 +92,7 @@ formEntrada.addEventListener('submit', (event) => {
     renderizarTabela();
     formEntrada.reset();
     modalEntrada.close();
+    sessionStorage.setItem("lancamentos", JSON.stringify(lancamentos));
 });
 
 
@@ -100,4 +123,5 @@ formSaida.addEventListener('submit', (event) => {
     renderizarTabela();
     formSaida.reset();
     modalSaida.close();
+    sessionStorage.setItem("lancamentos", JSON.stringify(lancamentos));
 });
