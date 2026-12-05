@@ -109,7 +109,7 @@ formSaida.addEventListener('submit', (event) => {
     const dadosSaida = new FormData(formSaida);
 
 // Converte vírgula em ponto (e remove pontos de milhar, caso o usuário digite 1.500,50)
-    const valorFormatadoSaida = dadosEntrada.get('valor-saida')
+    const valorFormatadoSaida = dadosSaida.get('valor-saida')
         .replace(/\./g, '')
         .replace(',', '.');
 
