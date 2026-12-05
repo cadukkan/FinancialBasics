@@ -71,11 +71,17 @@ formEntrada.addEventListener('submit', (event) => {
 
     const dadosEntrada = new FormData(formEntrada);
 
+// Converte vírgula em ponto (e remove pontos de milhar, caso o usuário digite 1.500,50)
+    const valorFormatado = dadosEntrada.get('valor-entrada')
+        .replace(/\./g, '')
+        .replace(',', '.');
+
+
     const lancamento = {
         id: crypto.randomUUID(),
         tipo: "entrada",
         nome: dadosEntrada.get('nome-entrada'),
-        valor: parseFloat(dadosEntrada.get('valor-entrada')),
+        valor: parseFloat(valorFormatado),
         dataInicio: dadosEntrada.get('data-inicio-entrada'),
         dataFim: dadosEntrada.get('data-fim-entrada')
     };
@@ -102,11 +108,16 @@ formSaida.addEventListener('submit', (event) => {
 
     const dadosSaida = new FormData(formSaida);
 
+// Converte vírgula em ponto (e remove pontos de milhar, caso o usuário digite 1.500,50)
+    const valorFormatadoSaida = dadosEntrada.get('valor-saida')
+        .replace(/\./g, '')
+        .replace(',', '.');
+
     const lancamento = {
         id: crypto.randomUUID(),
         tipo: "saida",
         nome: dadosSaida.get('nome-saida'),
-        valor: parseFloat(dadosSaida.get('valor-saida')),
+        valor: parseFloat(valorFormatadoSaida),
         dataInicio: dadosSaida.get('data-inicio-saida'),
         dataFim: dadosSaida.get('data-fim-saida')
     };
