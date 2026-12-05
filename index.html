@@ -9,23 +9,14 @@
   <!-- Título que aparece na aba do navegador -->
   <title>Controle Financeiro</title>
 </head>
+<link rel="stylesheet" href="estilo-hub.css">
 <body>
-
   <!-- TELA 1: HUB (visível ao abrir a página) -->
-  <!-- O id é o "nome" que o JS usa para encontrar este elemento -->
   <section id="hub">
     <h1>Controle Financeiro</h1>
     <button id="btn-criarpersonalizada">Criar planilha personalizada</button>
-    <button id="btn-criarbase">Criar planilha base</button>
     <button id="btn-editar">Editar planilha salva</button>
   </section>
-
-  <!-- TELA 2: CRIAR (começa escondida por causa do atributo "hidden") -->
-  <section id="tela-criar-base" hidden>
-    <h2>Tela de criação</h2>
-    <button id="btn-voltar-criar-base">Voltar</button>
-  </section>
-
   <!-- Carrega o arquivo JS. Fica no final do body para que os elementos
        acima já existam quando o JS rodar -->
   <script src="app.js"></script>
