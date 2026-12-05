@@ -1,5 +1,14 @@
 window.addEventListener("DOMContentLoaded", renderizarTabela);
 
+function converterValor(texto) {
+    texto = texto.trim();
+    if (texto.includes(",")) {
+        // formato brasileiro: ponto é milhar, vírgula é decimal
+        texto = texto.replaceAll(".", "").replace(",", ".");
+    }
+    return parseFloat(texto);
+}
+
 //Botões pagina
 const btnAddSaida = document.getElementById("btn-add-saida");
 const btnAddEntrada = document.getElementById("btn-add-entrada");
@@ -69,8 +78,6 @@ btnBaixarJson.addEventListener("click", () => {
 formEntrada.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const dadosEntrada = new FormData(formEntrada);
-
 // Converte vírgula em ponto (e remove pontos de milhar, caso o usuário digite 1.500,50)
     const valorFormatado = dadosEntrada.get('valor-entrada')
         .replace(/\./g, '')
@@ -81,8 +88,7 @@ formEntrada.addEventListener('submit', (event) => {
         id: crypto.randomUUID(),
         tipo: "entrada",
         nome: dadosEntrada.get('nome-entrada'),
-        valor: parseFloat(valorFormatado),
-        dataInicio: dadosEntrada.get('data-inicio-entrada'),
+        valor: converterValor(dadosEntrada.get('valor-entrada')), dadosEntrada.get('data-inicio-entrada'),
         dataFim: dadosEntrada.get('data-fim-entrada')
     };
 
@@ -106,8 +112,6 @@ formEntrada.addEventListener('submit', (event) => {
 formSaida.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const dadosSaida = new FormData(formSaida);
-
 // Converte vírgula em ponto (e remove pontos de milhar, caso o usuário digite 1.500,50)
     const valorFormatadoSaida = dadosSaida.get('valor-saida')
         .replace(/\./g, '')
@@ -117,7 +121,7 @@ formSaida.addEventListener('submit', (event) => {
         id: crypto.randomUUID(),
         tipo: "saida",
         nome: dadosSaida.get('nome-saida'),
-        valor: parseFloat(valorFormatadoSaida),
+        valor: converterValor(dadosSaida.get('valor-saida'))
         dataInicio: dadosSaida.get('data-inicio-saida'),
         dataFim: dadosSaida.get('data-fim-saida')
     };
