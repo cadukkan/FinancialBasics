@@ -21,7 +21,7 @@ function lerNumeroUniversal(valorInput) {
 	if(!valorInput) return NaN;
 	
 	let limpo = valorInput.trim().replace(/[^\d.,-]/g, "");
-	const ultimaVisgula = limpo.lastIndexOf(",");
+	const ultimaVirgula = limpo.lastIndexOf(",");
 	const ultimoPonto = limpo.lastIndexOf(".");
 	
 	if (ultimaVirgula > ultimoPonto) {
