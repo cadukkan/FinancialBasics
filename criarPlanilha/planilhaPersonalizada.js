@@ -17,6 +17,22 @@ const modalEntrada = document.getElementById("modal-entrada");
 const formSaida = document.getElementById("form-saida");
 const formEntrada = document.getElementById("form-entrada");
 
+function lerNumeroUniversal(valorInput) {
+	if(!valorInput) return NaN;
+	
+	let limpo = valorInput.trim().replace(/[^\d.,-]/g, "");
+	const ultimaVisgula = limpo.lastIndexOf(",");
+	const ultimoPonto = limpo.lastIndexOf(".");
+	
+	if (ultimaVirgula > ultimoPonto) {
+		limpo = limpo.replace(/\./g,"").replace(",",".");
+		} else if (ultimoPonto > ultimaVirgula){
+		limpo = limpo.replace(/,/g, "");
+		}
+		
+		return Number(limpo);
+	}
+
 //Função pagina planilha personalizada
 btnVoltarHubPersonalizada.addEventListener("click", () => {
     location.href = "../index.html"
@@ -70,12 +86,18 @@ formEntrada.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const dadosEntrada = new FormData(formEntrada);
+    const valorNumerico = lerNumeroUniversal(dadosEntrada.get('valor-entrada'));
+
+	if (isNaN(valorNumerico)) {
+		alert('Por favor, digite um valor numérico válido.')
+		return;
+		}
 
     const lancamento = {
         id: crypto.randomUUID(),
         tipo: "entrada",
         nome: dadosEntrada.get('nome-entrada'),
-        valor: parseFloat(dadosEntrada.get('valor-entrada')),
+        valor: valorNumerico,
         dataInicio: dadosEntrada.get('data-inicio-entrada'),
         dataFim: dadosEntrada.get('data-fim-entrada')
     };
@@ -101,12 +123,18 @@ formSaida.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const dadosSaida = new FormData(formSaida);
+        const valorNumerico = lerNumeroUniversal(dadosSaida.get('valor-saida'));
+
+	if (isNaN(valorNumerico)) {
+		alert('Por favor, digite um valor numérico válido.')
+		return;
+		}
 
     const lancamento = {
         id: crypto.randomUUID(),
         tipo: "saida",
         nome: dadosSaida.get('nome-saida'),
-        valor: parseFloat(dadosSaida.get('valor-saida')),
+        valor: valorNumerico,
         dataInicio: dadosSaida.get('data-inicio-saida'),
         dataFim: dadosSaida.get('data-fim-saida')
     };
