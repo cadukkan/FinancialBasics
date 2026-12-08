@@ -1,0 +1,198 @@
+/* ===== estilo-calcular-juros.css (simuladorDeJurosCompostos.html) ===== */
+
+:root {
+  --fundo: #f4f5f7;
+  --card: #ffffff;
+  --texto: #2d3748;
+  --texto-suave: #5a6578;
+  --borda: #d9dde3;
+  --primaria: #4a6fa5;
+  --primaria-hover: #3d5c8a;
+  --secundaria: #e2e8f0;
+  --secundaria-hover: #cbd5e1;
+  --destaque-bg: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+main {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Botão Voltar */
+#btn-voltar-juros {
+  align-self: flex-start;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texto);
+  background: var(--secundaria);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btn-voltar-juros:hover {
+  background: var(--secundaria-hover);
+}
+
+/* Formulário */
+#form-juros {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#form-juros > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: var(--primaria);
+  box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.15);
+}
+
+/* Grupo de botões Calcular e Limpar */
+#form-juros > div:last-child {
+  flex-direction: row;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+button[type="submit"],
+#btn-limpar {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button[type="submit"] {
+  color: #fff;
+  background: var(--primaria);
+}
+
+button[type="submit"]:hover {
+  background: var(--primaria-hover);
+}
+
+#btn-limpar {
+  color: var(--texto);
+  background: var(--secundaria);
+}
+
+#btn-limpar:hover {
+  background: var(--secundaria-hover);
+}
+
+/* Área de Resultados */
+section[aria-live="polite"] {
+  background: var(--destaque-bg);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+section[aria-live="polite"] p {
+  margin: 0;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+section[aria-live="polite"] p strong {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.05rem;
+  color: var(--primaria);
+  padding-top: 8px;
+  border-top: 1px solid var(--borda);
+}
+/* Área de Explicação */
+section[aria-label="Como funciona a calculadora"] {
+  border-top: 1px solid var(--borda);
+  padding-top: 16px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+section[aria-label="Como funciona a calculadora"] h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--texto);
+}
+
+section[aria-label="Como funciona a calculadora"] p {
+  margin: 0 0 10px;
+}
+
+section[aria-label="Como funciona a calculadora"] ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+

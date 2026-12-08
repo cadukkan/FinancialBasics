@@ -17,22 +17,6 @@ const modalEntrada = document.getElementById("modal-entrada");
 const formSaida = document.getElementById("form-saida");
 const formEntrada = document.getElementById("form-entrada");
 
-function lerNumeroUniversal(valorInput) {
-	if(!valorInput) return NaN;
-	
-	let limpo = valorInput.trim().replace(/[^\d.,-]/g, "");
-	const ultimaVirgula = limpo.lastIndexOf(",");
-	const ultimoPonto = limpo.lastIndexOf(".");
-	
-	if (ultimaVirgula > ultimoPonto) {
-		limpo = limpo.replace(/\./g,"").replace(",",".");
-		} else if (ultimoPonto > ultimaVirgula){
-		limpo = limpo.replace(/,/g, "");
-		}
-		
-		return Number(limpo);
-	}
-
 //Função pagina planilha personalizada
 btnVoltarHubPersonalizada.addEventListener("click", () => {
     location.href = "../index.html"

@@ -8,7 +8,7 @@ const hub = document.getElementById("hub");
 // Botões Hub
 const btnCriarPersonalizada = document.getElementById("btn-criarpersonalizada");
 const btnEditar = document.getElementById("btn-editar");
-
+const btnCalcularJuros = document.getElementById("btn-calcular-juros");
 
 //HUB
 
@@ -18,4 +18,8 @@ btnCriarPersonalizada.addEventListener("click", () => {
 
 btnEditar.addEventListener("click", () => {
   location.href = "editarPlanilha/editorDePlanilha.html"
+});
+
+btnCalcularJuros.addEventListener("click", () => {
+	location.href = "simuladorJurosCompostos/simuladorDeJurosCompostos.html"
 });

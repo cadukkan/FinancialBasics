@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Juros Compostos</title>
+  <link rel="stylesheet" href="estilo-calcular-juros.css">
+</head>
+<body>
+
+  <main>
+	      <section aria-label="Como funciona a calculadora">
+      <h2>Como funciona?</h2>
+      <p>
+        Os <strong>juros compostos</strong> são os famosos "juros sobre juros": todo mês, o rendimento é calculado sobre o valor que você já juntou até ali, fazendo o seu dinheiro crescer mais rápido com o passar do tempo.
+      </p>
+      <ul>
+        <li><strong>Aplicação inicial:</strong> quanto dinheiro você já tem para começar hoje.</li>
+        <li><strong>Aplicação mensal:</strong> quanto você pretende guardar todos os meses.</li>
+        <li><strong>Taxa de juros mensal (%):</strong> o rendimento estimado por mês do seu investimento.</li>
+        <li><strong>Meses aplicados:</strong> por quanto tempo o dinheiro vai ficar rendendo.</li>
+      </ul>
+    </section>
+
+    <h1>Calculadora de Juros Compostos</h1>
+    <section>	
+		<button type="button" id="btn-voltar-juros">Voltar</button>
+    </section>
+
+    <form id="form-juros">
+      <div>
+        <label for="inicial">Aplicação inicial (R$)</label>
+        <input id="inicial" name="inicial" type="text" inputmode="decimal" placeholder="Ex: 1.000,00" required>
+      </div>
+
+      <div>
+        <label for="mensal">Aplicação mensal (R$)</label>
+        <input id="mensal" name="mensal" type="text" inputmode="decimal" placeholder="Ex: 200,00" value="0">
+      </div>
+
+      <div>
+        <label for="taxa">Taxa de juros mensal (%)</label>
+        <input id="taxa" name="taxa" type="text" inputmode="decimal" placeholder="Ex: 0,85" required>
+      </div>
+
+      <div>
+        <label for="meses">Meses aplicados</label>
+        <input id="meses" name="meses" type="number" min="1" step="1" placeholder="Ex: 24" required>
+      </div>
+
+      <div>
+        <button type="submit">Calcular</button>
+        <button type="button" id="btn-limpar">Limpar</button>
+      </div>
+    </form>
+
+    <section aria-live="polite">
+      <p>Total investido: <output id="total-investido" for="inicial mensal meses">R$ 0,00</output></p>
+      <p>Total em juros: <output id="total-juros" for="inicial mensal taxa meses">R$ 0,00</output></p>
+      <p><strong>Valor final acumulado: <output id="valor-final" for="inicial mensal taxa meses">R$ 0,00</output></strong></p>
+    </section>
+  </main>
+      <script src= "calcularJuros.js"></script>
+<script src= "../utils/formatarNumero.js"></script>
+<script src= "../utils/formatarNumeroBR.js"></script>
+</body>
+</html>
